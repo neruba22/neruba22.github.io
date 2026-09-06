@@ -1,0 +1,14 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project; index: number }
+const {project:p,index} = Astro.props;
+---
+<article class="work-card">
+  <a href={`/works/${p.slug}/`} class="card-link" aria-label={`${p.title} の制作詳細を見る`}>
+    <div class="card-image"><img src={p.image} alt={`${p.title} の公開画像`} width="800" height="450" loading="lazy" /><span class="card-number">{String(index).padStart(2,'0')}</span></div>
+    <div class="card-meta"><span>{p.genre}</span><span>{p.status}</span></div>
+    <h3>{p.title}<span aria-hidden="true">↗</span></h3>
+    <p>{p.description}</p>
+    <div class="card-bottom"><span>Unity / C#</span><span>制作詳細を見る →</span></div>
+  </a>
+</article>
