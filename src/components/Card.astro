@@ -1,6 +1,7 @@
 ---
 import type {Project} from '../data/projects';
+import Thumbnail from './Thumbnail.astro';
 interface Props {project:Project;index:number}
 const {project:p,index}=Astro.props;
 ---
-<article class="work-card"><a href={'/works/'+p.slug+'/'} aria-label={p.title+' の制作詳細を見る'}><div class="work-image"><img src={p.image} alt={p.title+' の作品ビジュアル'} width="512" height="512" loading="lazy"/></div><div class="work-caption"><span>{String(index).padStart(2,'0')} / {p.genre}</span><span aria-hidden="true">↗</span></div><h3>{p.title}</h3></a><p>{p.description}</p><p class="work-credit">{p.roles.join('・')} <span>/ {p.technologies.join('・')}</span></p></article>
+<article class="work-card"><a href={'/works/'+p.slug+'/'}><div class="thumbnail"><Thumbnail project={p}/></div><div class="work-caption"><span>{p.genre}</span><span>{String(index).padStart(2,'0')}</span></div><h3>{p.title}</h3></a><p>{p.description}</p><p class="work-credit">担当：{p.roles.join('・')} ／ {p.technologies.join('・')}</p></article>

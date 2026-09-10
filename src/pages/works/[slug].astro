@@ -1,13 +1,15 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Thumbnail from '../../components/Thumbnail.astro';
 import {projects} from '../../data/projects';
 export function getStaticPaths(){return projects.map(project=>({params:{slug:project.slug},props:{project}}));}
 const {project:p}=Astro.props;
 ---
 <Layout title={p.title+' | ねるば'} description={p.description}>
+  <div class="wrap detail-page">
   <div class="detail-top"><a href="/#works">← 作品一覧に戻る</a><span>制作ノート</span></div>
   <header class="detail-heading"><div class="project-kicker"><span>{p.status}</span><span>{p.genre}</span></div><h1>{p.title}</h1><p>{p.description}</p></header>
-  <figure class="detail-cover"><img src={p.image} alt={p.title+' のゲーム画面・作品ビジュアル'} width="1280" height="800"/><figcaption>{p.slug==='s3cr3t_d0r460n'?'ゲームのタイトル画面':'作品公開ページの掲載ビジュアル'}</figcaption></figure>
+  <figure class="detail-cover">{p.animatedImage?<div class="thumbnail"><Thumbnail project={p} eager/></div>:<img src={p.image} alt={p.title+' のゲーム画面・作品ビジュアル'} width="1280" height="800"/>}<figcaption>作品公開ページの掲載ビジュアル</figcaption>{p.animatedImage&&<button class="motion-toggle" data-motion-toggle hidden aria-pressed="false">GIFを再生する</button>}</figure>
   <section class="project-info" aria-labelledby="info-title"><h2 id="info-title">制作情報</h2><dl class="info-facts"><div><dt>開発体制</dt><dd>チーム / {p.teamSize}人</dd></div><div><dt>開発期間</dt><dd>{p.duration}</dd></div><div><dt>自分の担当</dt><dd>{p.roles.join('・')}</dd></div><div><dt>使用技術</dt><dd>{p.technologies.join(' / ')}</dd></div></dl>{p.provisional&&<p class="provisional">※ 人数・期間は仮値です。確認後に更新予定。</p>}<div class="detail-links"><a href={p.source} target="_blank" rel="noreferrer">{p.status==='制作中'?'Steamで作品を見る':'unityroomで遊ぶ'} ↗<span class="sr-only">（新しいタブ）</span></a><a href="mailto:neruba.gamedev@gmail.com">この作品について問い合わせる ↗</a></div></section>
   <div class="detail-body"><nav class="contents-nav" aria-label="この作品の目次"><p>この作品について</p><a href="#role">自分の担当</a><a href="#technology">技術的な工夫</a><a href="#code">使用技術・コード</a>{p.screenshots.length>0&&<a href="#screens">ゲーム画面</a>}</nav><div>
     <section id="role" class="detail-section"><h2>自分の担当</h2><p class="role-text-detail">{p.roles.join('・')}</p>{p.slug==='s3cr3t_d0r460n'&&<p>ゲームのプログラム全般を担当し、シナリオ制作にも参加しました。</p>}{p.slug==='summer'&&<p>制作中の本作品で、プログラムとシナリオを担当しています。</p>}</section>
@@ -15,4 +17,5 @@ const {project:p}=Astro.props;
     <section id="code" class="detail-section"><h2>使用技術・コード</h2><p>{p.technologies.join(' / ')}</p>{p.github?<a class="code-link" href={p.github} target="_blank" rel="noreferrer">GitHubでコードを見る ↗<span class="sr-only">（新しいタブ）</span></a>:<p class="pending">GitHubコード：公開準備中</p>}</section>
     {p.screenshots.length>0&&<section id="screens" class="detail-section gallery"><h2>ゲーム画面</h2>{p.screenshots.map((src,i)=><a href={src} target="_blank" rel="noreferrer" aria-label={'ゲーム画面 '+(i+1)+' を拡大（新しいタブ）'}><img src={src} alt={p.title+' ゲーム画面 '+(i+1)} width="1920" height="1080" loading="lazy"/></a>)}</section>}
   </div></div><div class="detail-end"><a href="/#works">← すべての作品に戻る</a></div>
+  </div>
 </Layout>

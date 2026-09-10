@@ -1,7 +1,7 @@
 import imported from './imported.json';
 
 export interface Project {
-  slug: string; title: string; description: string; image: string;
+  slug: string; title: string; description: string; image: string; thumbnail?: string; animatedImage?: string;
   source: string; genre: string; status: '公開中' | '制作中';
   teamSize: number; duration: string; provisional: boolean;
   roles: string[]; technologies: string[]; github?: string;
@@ -23,11 +23,12 @@ const summaries: Record<string, [string, string]> = {
 };
 // 例: s3cr3t_d0r460n: { teamSize: 3, duration: '4日', provisional: false }
 export const projectOverrides: Record<string, Partial<Project>> = {
-  s3cr3t_d0r460n: { image: '/images/secret-title.png', screenshots: [] },
+  s3cr3t_d0r460n: { image: '/images/secret-title.png', screenshots: ['/images/secret-title.png'] },
 };
 export const additionalProjects: Project[] = [];
 export const projects: Project[] = [...imported.map(item => ({
   slug: item.slug, title: item.title, image: item.image.replace(/\.gif$/i, '.webp'), source: item.source,
+  thumbnail: item.image.replace(/\.gif$/i, '.webp'), animatedImage: /\.gif$/i.test(item.image) ? item.image : undefined,
   genre: summaries[item.slug][0], description: summaries[item.slug][1],
   status: item.slug === 'summer' ? '制作中' : '公開中',
   teamSize: 3, duration: '1週間', provisional: true,
