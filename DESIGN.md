@@ -6,10 +6,8 @@ colors:
   primary: "#503b30"
   secondary: "#76675e"
   white: "#ffffff"
-  paper: "#fcfbf8"
+  paper: "#ffffff"
   green: "#e9f2d5"
-  yellow: "#fff4ce"
-  blue: "#e4f2f8"
 typography:
   headline:
     fontFamily: Yu Gothic
@@ -33,14 +31,11 @@ components:
   page:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.primary}"
-  featured:
+  ongoing:
     backgroundColor: "{colors.green}"
     textColor: "{colors.primary}"
-  ongoing:
-    backgroundColor: "{colors.yellow}"
-    textColor: "{colors.primary}"
   contact:
-    backgroundColor: "{colors.blue}"
+    backgroundColor: "{colors.white}"
     textColor: "{colors.primary}"
 ---
 
@@ -52,7 +47,7 @@ components:
 
 ## Colors
 
-白は画像面、ほぼ白の背景は余白。文字・ボタンは濃い茶色。淡い黄緑は代表作品、黄色は制作中、水色は連絡先。影やグラデーションを使わず、作品自体の色を主役にする。
+背景は白、文字は茶色。淡い黄緑は制作中の小さな表示のみ。黄色・水色の装飾帯は廃止。影やグラデーションを使わず、作品自体の色を主役にする。
 
 ## Typography
 
@@ -60,11 +55,11 @@ components:
 
 ## Layout
 
-上部に水平ナビゲーション。最大1280pxの本文。代表作品は説明と正方形GIFを横並びにし、その他の作品は3列のギャラリー。1000px以下で2列、640px以下で1列。モバイルは左右22px、代表作品は画像を先に表示する。作品間の縦余白は42〜64px、セクション間56〜96px。制作中作品と連絡先は横長の淡色帯。詳細ページは制作情報を先にまとめ、担当・技術・コードを順に読む。
+添付されたTeamUp・unityroomのプロフィール画面をレイアウトの参考にする。第三者サイトのロゴ・操作・細部は複製しない。上部に簡潔なプロフィール、直下に同サイズの全9作品。最大1100pxの本文に6列、サムネイル約170px。1050px以下5列、850px以下4列、650px以下3列、480px以下2列。モバイル左右20px。作品間は横12〜16px・縦24〜28px。大きな代表作品枠は廃止。作品名と担当だけを一覧に置き、概要・制作情報・技術は詳細ページへ。
 
 ## Components
 
-元のunityroomサムネイルをローカルに取得し、GIFを保持。全GIFを停止・再生できるボタンを提供。動きを減らす設定では初期状態で静止。JavaScriptなしでも静止画と全リンクを使える。画像を切り抜かず、等比で表示する。
+元のunityroomサムネイルをローカルに取得し、GIFを保持。ON/OFF操作は置かない。OSの動きを減らす設定にはpicture要素の静止画像で対応。JavaScriptを必要としない。画像を切り抜かず、等比で表示する。
 
 ## Do's and Don'ts
 

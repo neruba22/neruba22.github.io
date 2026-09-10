@@ -4,4 +4,4 @@ import Thumbnail from './Thumbnail.astro';
 interface Props {project:Project;index:number}
 const {project:p,index}=Astro.props;
 ---
-<article class="work-card"><a href={'/works/'+p.slug+'/'}><div class="thumbnail"><Thumbnail project={p}/></div><div class="work-caption"><span>{p.genre}</span><span>{String(index).padStart(2,'0')}</span></div><h3>{p.title}</h3></a><p>{p.description}</p><p class="work-credit">担当：{p.roles.join('・')} ／ {p.technologies.join('・')}</p></article>
+<article class="work-card"><a href={'/works/'+p.slug+'/'}><div class="thumbnail"><Thumbnail project={p} eager={index<6}/></div><h3>{p.title}</h3></a><p class="work-credit">{p.roles.join('・')}</p>{p.status==='制作中'&&<p class="work-status">制作中 · Steam</p>}</article>

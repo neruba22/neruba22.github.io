@@ -8,15 +8,4 @@ const {title='ねるば | ゲーム制作ポートフォリオ',description='Uni
 <body><a class="skip" href="#main">本文へ移動</a>
   <header class="site-header"><a href="/" class="brand" aria-label="ねるば ホーム"><strong>ねるば</strong><span>GAME PORTFOLIO</span></a><nav aria-label="メインナビゲーション"><a href="/#works">制作作品</a><a href="/#about">自己紹介</a><a href="/#contact">お問い合わせ</a></nav></header>
   <main id="main" tabindex="-1"><slot/></main><footer class="site-footer wrap"><span>© {new Date().getFullYear()} ねるば</span><a href="#main">上に戻る ↑</a></footer>
-  <script>
-    const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
-    let playing=!preference.matches;
-    const images=document.querySelectorAll<HTMLImageElement>('img[data-animated]');
-    const buttons=document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]');
-    function updateMotion(){
-      images.forEach(img=>{img.src=(playing?img.dataset.animated:img.dataset.still)!;});
-      buttons.forEach(button=>{button.hidden=false;button.textContent=playing?'GIFを停止する':'GIFを再生する';button.setAttribute('aria-pressed',String(playing));});
-    }
-    if(images.length){updateMotion();buttons.forEach(button=>button.addEventListener('click',()=>{playing=!playing;updateMotion();}));preference.addEventListener('change',event=>{playing=!event.matches;updateMotion();});}
-  </script>
 </body></html>

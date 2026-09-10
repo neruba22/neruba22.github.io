@@ -3,4 +3,4 @@ import type {Project} from '../data/projects';
 interface Props {project:Project;eager?:boolean}
 const {project:p,eager=false}=Astro.props;
 ---
-<img src={p.thumbnail ?? p.image} data-still={p.thumbnail ?? p.image} data-animated={p.animatedImage} alt={p.title+' のサムネイル'} width="512" height="512" loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} />
+<picture>{p.animatedImage&&<source media="(prefers-reduced-motion: reduce)" srcset={p.thumbnail ?? p.image}/>}<img src={p.animatedImage ?? p.thumbnail ?? p.image} alt={p.title+' のサムネイル'} width="512" height="512" loading={eager?'eager':'lazy'} /></picture>

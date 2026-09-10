@@ -1,18 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
-import Thumbnail from '../components/Thumbnail.astro';
-import {projects,featured as p,inProgress as s} from '../data/projects';
+import {projects} from '../data/projects';
 ---
 <Layout>
-  <div class="wrap">
-    <header class="intro"><div><p class="eyebrow">NERUBA'S WORKS</p><h1>ゲーム制作</h1></div><div class="intro-tools"><p>Unity・C#でつくったゲームと、<br/>その中で担当したこと。</p><button class="motion-toggle" data-motion-toggle hidden aria-pressed="false">GIFを再生する</button></div></header>
-    <section id="works" aria-label="制作作品">
-      <article class="spotlight"><div class="spotlight-copy"><span class="tag">代表作品</span><h2><a href={'/works/'+p.slug+'/'}>{p.title}</a></h2><p>{p.description}</p><p class="role">担当：{p.roles.join('・')}<br/>{p.technologies.join(' / ')} · チーム制作</p><div class="actions"><a class="button" href={'/works/'+p.slug+'/'}>制作について <span aria-hidden="true">→</span></a><a class="text-link" href={p.source} target="_blank" rel="noreferrer">unityroomで遊ぶ<span class="sr-only">（新しいタブ）</span></a></div></div><div class="feature-media"><a class="thumbnail" href={'/works/'+p.slug+'/'} aria-label={p.title+' の制作詳細'}><Thumbnail project={p} eager/></a><p class="media-note">unityroom 掲載サムネイル</p></div></article>
-      <section class="catalog" aria-labelledby="catalog-title"><div class="section-heading"><div><p class="eyebrow">GAME COLLECTION</p><h2 id="catalog-title">つくったゲーム</h2></div><button class="motion-toggle" data-motion-toggle hidden aria-pressed="false">GIFを再生する</button></div><div class="works-grid">{projects.filter(p=>!['summer','s3cr3t_d0r460n'].includes(p.slug)).map((p,i)=><Card project={p} index={i+2}/>)}</div></section>
+  <div class="wrap collection-page">
+    <section id="about" class="profile-summary" aria-labelledby="profile-name">
+      <div><p class="profile-label">ゲーム制作ポートフォリオ</p><h1 id="profile-name">ねるば</h1><p>Unity・C#でゲームを制作しています。<br/>プログラム全般を担当した『秘密をさがさないで！』と、その続編をはじめ、チームで制作した作品をまとめています。</p><p class="profile-meta">ゲームプログラマー志望 <span>Unity / C# / Git</span></p></div>
     </section>
+    <section id="works" class="catalog" aria-labelledby="catalog-title"><div class="section-heading"><h2 id="catalog-title">制作作品 <span>{projects.length}</span></h2><p>作品を選ぶと、担当・制作情報を確認できます。</p></div><div class="works-grid">{projects.map((p,i)=><Card project={p} index={i}/>)}</div></section>
+    <section id="contact" class="contact"><h2>お問い合わせ</h2><p>制作・採用に関するご連絡</p><a href="mailto:neruba.gamedev@gmail.com">neruba.gamedev@gmail.com</a></section>
   </div>
-  <section class="ongoing" aria-labelledby="ongoing-title"><div class="wrap ongoing-inner"><a class="ongoing-image" href={'/works/'+s.slug+'/'} aria-label={s.title+' の制作詳細'}><img src={s.image} alt={s.title+' のメインビジュアル'} width="920" height="430" loading="lazy"/></a><div><span class="tag">ただいま制作中 / Steam</span><h2 id="ongoing-title"><a href={'/works/'+s.slug+'/'}>{s.title}</a></h2><p>『秘密をさがさないで！』の続編。<br/>ティアと過ごす、夏休み最後の3日間。</p><p class="role">担当：{s.roles.join('・')}</p><div class="actions"><a class="text-link" href={'/works/'+s.slug+'/'}>制作中の作品について →</a></div></div></div></section>
-  <section id="about" class="about wrap"><div><p class="eyebrow">ABOUT</p><h2>つくっている人</h2></div><div><h3>ねるば</h3><p>Unity・C#でゲームを制作しています。<br/>『秘密をさがさないで！』ではプログラム全般とシナリオを担当しました。現在は続編『夏のしっぽをおいかけて』をチームで制作しています。</p><dl class="profile-facts"><div><dt>志望</dt><dd>ゲームプログラマー</dd></div><div><dt>使用経験</dt><dd>Unity / C# / Git</dd></div><div><dt>制作形態</dt><dd>チーム制作</dd></div></dl></div></section>
-  <section id="contact" class="contact"><div class="wrap contact-inner"><div><h2>お問い合わせ</h2><p>制作・採用に関するご連絡はこちらへ。</p></div><a href="mailto:neruba.gamedev@gmail.com">neruba.gamedev@gmail.com</a></div></section>
 </Layout>
