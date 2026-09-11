@@ -23,6 +23,8 @@ npm run build
 - `github`：公開リポジトリのHTTPS URL。未設定時は公開準備中と表示。
 - `technicalNotes`：`title`, `problem`, `solution`, `result` を持つ配列。「課題・実装・結果」として表示。
 - `screenshots`：`public` を起点とする画像パスの配列。
+- `background` / `recognition`：制作背景・作品評価。アイスブレイクの内容と順位は本人提供。
+- `developmentImages`：`src`・`caption`を持つ開発資料。小さな一覧から原寸画像を開けます。
 
 既存作品は `projectOverrides` にslugごとの上書きを追加できます。新作は `additionalProjects` に1件追加すれば一覧・詳細ページが自動生成されます。画像は `public/images/` に保存してください。
 
