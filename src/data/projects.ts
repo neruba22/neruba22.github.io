@@ -13,6 +13,7 @@ export interface Project {
   developmentImages?: {src: string; caption: string}[];
   technicalOverview?: string;
   reflection?: string;
+  collaborationOverview?: string;
   ratings?: {label: string; score: number}[];
   ratingCount?: number;
   ratingUpdatedAt?: string;
@@ -63,6 +64,22 @@ export const projectOverrides: Record<string, Partial<Project>> = {
       {src: '/images/hide-evidence-mvp-design.png', caption: 'MVPを基本とした設計図'},
       {src: '/images/hide-evidence-gimmick-list.png', caption: '証拠ギミックの仕様表'},
       {src: '/images/hide-evidence-art-rough.png', caption: 'キャットタワーと背景のラフ'},
+    ],
+  },
+  ozyousama: {
+    teamSize: 3,
+    duration: '2日',
+    provisional: false,
+    roles: ['プログラム'],
+    technologies: ['Unity', 'C#', 'R3', 'UniTask', 'UIEffect', 'LitMotion'],
+    background: '2日間のゲームジャムで制作した作品です。「世界の中心はあなた」というお題から、わがままなお嬢さまの要求に応えていくミニゲームを制作しました。',
+    collaborationOverview: '初めて友人以外のメンバーとチーム開発を行いました。テキストを中心としたコミュニケーションだったため、少しでも進捗があれば動画を共有するなど、こまめな報告・連絡・相談を意識して開発を進めました。',
+    technicalOverview: '本作ではOSSのUIEffectを初めて導入し、画面演出を強化しました。また、これまでアニメーションには主にDOTween Proを使用していましたが、軽量なアニメーションライブラリであるLitMotionを知り、本作で初めて採用しました。そのほか、R3とUniTaskを使用しています。',
+    reflection: 'ミニゲームの制作も初めてだったため、テンポの良さを特に意識しました。冗長な演出を減らし、操作から結果表示までを短くすることで、繰り返し遊んでもストレスを感じにくいゲーム体験を目指しました。',
+    developmentImages: [
+      {src: '/images/ozyousama-screen-flow.png', caption: '画面遷移の初期ラフ'},
+      {src: '/images/ozyousama-gameplay-progress.png', caption: '開発途中のゲーム画面'},
+      {src: '/images/ozyousama-title-progress.png', caption: '開発途中のタイトル画面'},
     ],
   },
   icebreak22: {
