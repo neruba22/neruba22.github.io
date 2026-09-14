@@ -10,6 +10,9 @@ export interface Project {
   background?: string;
   recognition?: string;
   developmentImages?: {src: string; caption: string}[];
+  technicalOverview?: string;
+  ratings?: {label: string; score: number}[];
+  ratingCount?: number;
 }
 // 作品追加はこの配列に1件追加するだけ。詳細ページ・一覧が自動生成されます。
 // 人数・期間は依頼に基づく仮値です。確認後 provisional を false にしてください。
@@ -28,13 +31,21 @@ const summaries: Record<string, [string, string]> = {
 export const projectOverrides: Record<string, Partial<Project>> = {
   s3cr3t_d0r460n: { image: '/images/secret-title.png', screenshots: ['/images/secret-title.png'] },
   icebreak22: {
+    teamSize: 2,
+    duration: '3日',
+    provisional: false,
     background: '初めて制作し、一般公開したゲームジャム作品です。お題「あい」から氷（アイス）をモチーフに、ペンギンを陸地へ届けるパズルゲームを制作しました。初制作ながら、操作の気持ちよさやテンポなど、ユーザビリティを意識して取り組みました。',
     recognition: 'ゲームジャム総合評価：412作品中28位',
-    technicalNotes: [
-      {title: '氷を壊す効果音に変化をつける', problem: '氷を繰り返し壊す操作で、同じ音が続く単調さを避けたいと考えました。', solution: '氷を壊した際のSEをランダム化しました。', result: '音に変化をつけることで、繰り返し操作しても爽快感が続くようにしました。'},
-      {title: '背景にも動きを加える', problem: 'パズルを考えている間も、画面が単調に見えないようにしたいと考えました。', solution: '背景の雪の結晶を動かし、静止した背景に変化を加えました。', result: '氷の世界観を表現しながら、視覚的に飽きにくい画面を目指しました。'},
-      {title: '達成感とテンポを両立するクリア演出', problem: 'クリアの達成感を伝えつつ、長い画面遷移でプレイのテンポを損なわないことを意識しました。', solution: 'クリア時にSEと短い演出を入れました。', result: 'クリアへのフィードバックを伝え、次のステージへ気持ちよく進めるようにしました。'},
+    technicalOverview: '初制作ながら、繰り返し遊んでも単調にならない手触りを意識しました。氷を壊した際のSEをランダム化して爽快感を保ち、背景では雪の結晶を動かして、パズルを考えている間も画面に変化が生まれるようにしています。また、クリア時にはSEと短い演出を入れ、達成感を伝えながらも次のステージまで長く待たせないテンポに調整しました。',
+    ratings: [
+      {label: '楽しさ', score: 4.189},
+      {label: '絵作り', score: 4.456},
+      {label: 'サウンド', score: 4.133},
+      {label: '操作性', score: 3.989},
+      {label: '雰囲気', score: 4.378},
+      {label: '斬新さ', score: 3.844},
     ],
+    ratingCount: 90,
     developmentImages: [
       {src: '/images/icebreak-development.png', caption: '開発途中のゲーム画面'},
       {src: '/images/icebreak-parts.png', caption: 'パーツ形状の検討メモ'},
