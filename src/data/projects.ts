@@ -12,6 +12,7 @@ export interface Project {
   recognition?: string;
   developmentImages?: {src: string; caption: string}[];
   technicalOverview?: string;
+  roleOverview?: string;
   reflection?: string;
   collaborationOverview?: string;
   ratings?: {label: string; score: number}[];
@@ -33,7 +34,23 @@ const summaries: Record<string, [string, string]> = {
 };
 // 例: s3cr3t_d0r460n: { teamSize: 3, duration: '4日', provisional: false }
 export const projectOverrides: Record<string, Partial<Project>> = {
-  s3cr3t_d0r460n: { image: '/images/secret-title.png', screenshots: ['/images/secret-title.png'] },
+  s3cr3t_d0r460n: {
+    image: '/images/secret-title.png',
+    screenshots: ['/images/secret-title.png'],
+    teamSize: 3,
+    duration: '4日間',
+    provisional: false,
+    roles: ['プログラム', 'シナリオ'],
+    technologies: ['Unity', 'C#', 'UIEffect', 'R3', 'UniTask', 'Fungus'],
+    background: '週末＋休日の4日間でゲームを制作するゲームジャムで開発した作品です。「○○してはいけない」というお題から、「秘密がバレてはいけない」少女の秘密を暴いていくゲームを制作しました。',
+    roleOverview: '本作ではプログラムに加えてシナリオも担当しました。サブストーリーでは少女のかわいらしい一面を描きつつ、メインストーリーでは現代にも根強く残る「差別」をテーマとして扱っています。一方、4日間という限られた制作期間では十分に描き切れなかった部分もあり、続編ではこのテーマをより深く掘り下げてシナリオを制作しています。',
+    technicalOverview: 'プログラム面では、過去作『急いで証拠隠さなきゃ！』で実装したコードを再利用することで、開発時間を短縮しました。この経験から、過去に書いたコードを資産として再利用できるように設計することを意識するようになりました。',
+    reflection: '本作で実装したパネル開閉機能やXへの投稿機能などは、他のプロジェクトでも利用できるようコンポーネント単位で切り出してライブラリ化しており、必要なときにすぐ導入できる状態にしています。',
+    developmentImages: [
+      {src: '/images/secret-story-board.png', caption: 'ゲーム企画・シナリオ構成の検討ボード'},
+      {src: '/images/secret-opening-rough.png', caption: 'オープニング画面のラフ'},
+    ],
+  },
   library_ghost: {
     teamSize: 5,
     duration: '10日',
