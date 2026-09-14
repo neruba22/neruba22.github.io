@@ -2,13 +2,20 @@
 import Layout from '../layouts/Layout.astro';
 import Card from '../components/Card.astro';
 import {projects} from '../data/projects';
+const steamProjects = projects.filter(project => project.source.includes('store.steampowered.com'));
+const unityroomProjects = projects.filter(project => project.source.includes('unityroom.com'));
 ---
 <Layout>
   <div class="wrap collection-page">
     <section id="about" class="profile-summary" aria-labelledby="profile-name">
-      <div><p class="profile-label">ゲーム制作ポートフォリオ</p><h1 id="profile-name">ねるば</h1><p>Unity・C#でゲームを制作しています。<br/>プログラム全般を担当した『秘密をさがさないで！』と、その続編をはじめ、チームで制作した作品をまとめています。</p><p class="profile-meta">ゲームプログラマー志望 <span>Unity / C# / Git</span></p></div>
+      <div class="profile-copy"><p class="profile-label">ゲーム制作ポートフォリオ</p><h1 id="profile-name">ねるば</h1><p>大学1年からゲーム制作を始め、主にUnityを用いて制作しています。<br/>代表作は『秘密をさがさないで！』。その続編をはじめ、公開している作品をまとめています。</p></div>
+      <img class="profile-image" src="/images/neruba-profile.png" alt="ねるばのキャラクターイラスト入り名刺" width="1074" height="650"/>
     </section>
-    <section id="works" class="catalog" aria-labelledby="catalog-title"><div class="section-heading"><h2 id="catalog-title">制作作品 <span>{projects.length}</span></h2><p>作品を選ぶと、担当・制作情報を確認できます。</p></div><div class="works-grid">{projects.map((p,i)=><Card project={p} index={i}/>)}</div></section>
-    <section id="contact" class="contact"><h2>お問い合わせ</h2><p>制作・採用に関するご連絡</p><a href="mailto:neruba.gamedev@gmail.com">neruba.gamedev@gmail.com</a></section>
+    <section id="works" class="catalog" aria-labelledby="catalog-title">
+      <div class="section-heading"><h2 id="catalog-title">制作作品 <span>{projects.length}</span></h2><p>作品を選ぶと、担当・制作情報を確認できます。</p></div>
+      <section class="platform-group" aria-labelledby="steam-title"><div class="platform-heading"><h3 id="steam-title">Steam</h3><span>{steamProjects.length}作品</span></div><div class="works-grid">{steamProjects.map((p,i)=><Card project={p} index={i}/>)}</div></section>
+      <section class="platform-group" aria-labelledby="unityroom-title"><div class="platform-heading"><h3 id="unityroom-title">unityroom</h3><span>{unityroomProjects.length}作品</span></div><div class="works-grid">{unityroomProjects.map((p,i)=><Card project={p} index={i}/>)}</div></section>
+    </section>
+    <section id="contact" class="contact"><h2>お問い合わせ</h2><p>制作・お仕事に関するご連絡</p><a href="mailto:neruba.gamedev@gmail.com">neruba.gamedev@gmail.com</a></section>
   </div>
 </Layout>
