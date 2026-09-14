@@ -1,4 +1,5 @@
 import imported from './imported.json';
+import syncedRatings from './ratings.json';
 
 export interface Project {
   slug: string; title: string; description: string; image: string; thumbnail?: string; animatedImage?: string;
@@ -14,6 +15,7 @@ export interface Project {
   reflection?: string;
   ratings?: {label: string; score: number}[];
   ratingCount?: number;
+  ratingUpdatedAt?: string;
 }
 // 作品追加はこの配列に1件追加するだけ。詳細ページ・一覧が自動生成されます。
 // 人数・期間は依頼に基づく仮値です。確認後 provisional を false にしてください。
@@ -39,6 +41,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     background: '2作目のunity1week参加作品です。以前からADVゲームを作りたいと考えており、「ひく」というお題から「会話を通して記憶を引き出す」ゲームを制作しました。',
     technicalOverview: 'ADVゲームの制作は初めてだったため、セリフの表示や管理を行う会話システムを一から実装しました。一方で、シナリオ制作に想定以上の時間がかかったことに加え、途中の仕様変更にも大きな修正が必要となり、開発時間が膨らみました。',
     reflection: '開発規模を大きくしすぎたことと、既存の仕組みを活用せずADV用の会話システムを自作したことが反省点です。この経験から、実装前に必要な機能と変更の可能性を整理し、設計を行ってから開発に入ることの重要性を学びました。',
+    recognition: 'unity1week総合評価：364作品中38位',
     developmentImages: [
       {src: '/images/library-dialogue-rough.png', caption: '会話画面のラフ'},
       {src: '/images/library-memory-concept.png', caption: '記憶復元パートの構成案'},
@@ -53,15 +56,6 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     background: '初めて制作し、一般公開したゲームジャム作品です。お題「あい」から氷（アイス）をモチーフに、ペンギンを陸地へ届けるパズルゲームを制作しました。初制作ながら、操作の気持ちよさやテンポなど、ユーザビリティを意識して取り組みました。',
     recognition: 'ゲームジャム総合評価：412作品中28位',
     technicalOverview: '初制作ながら、繰り返し遊んでも単調にならない手触りを意識しました。氷を壊した際のSEをランダム化して爽快感を保ち、背景では雪の結晶を動かして、パズルを考えている間も画面に変化が生まれるようにしています。また、クリア時にはSEと短い演出を入れ、達成感を伝えながらも次のステージまで長く待たせないテンポに調整しました。',
-    ratings: [
-      {label: '楽しさ', score: 4.189},
-      {label: '絵作り', score: 4.456},
-      {label: 'サウンド', score: 4.133},
-      {label: '操作性', score: 3.989},
-      {label: '雰囲気', score: 4.378},
-      {label: '斬新さ', score: 3.844},
-    ],
-    ratingCount: 90,
     developmentImages: [
       {src: '/images/icebreak-development.png', caption: '開発途中のゲーム画面'},
       {src: '/images/icebreak-parts.png', caption: 'パーツ形状の検討メモ'},
@@ -80,6 +74,7 @@ export const projects: Project[] = [...imported.map(item => ({
   technologies: ['Unity', 'C#'], github: undefined, technicalNotes: [],
   screenshots: item.screenshots ?? [],
   ...projectOverrides[item.slug],
+  ...((syncedRatings as Record<string, Partial<Project>>)[item.slug] ?? {}),
 } as Project)), ...additionalProjects];
 export const featured = projects.find(p => p.slug === 's3cr3t_d0r460n')!;
 export const inProgress = projects.find(p => p.slug === 'summer')!;

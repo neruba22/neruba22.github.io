@@ -26,7 +26,7 @@ npm run build
 - `background` / `recognition`：制作背景・作品評価。アイスブレイクと司書ミリィの内容は本人提供。
 - `technicalOverview`：箇条書きにせず掲載する技術説明の本文。
 - `reflection`：制作上の反省と、次の開発に活かす学びをまとめた本文。
-- `ratings` / `ratingCount`：unityroom公開ページの6項目評価と評価件数。取得日とともに更新してください。
+- `ratings` / `ratingCount` / `ratingUpdatedAt`：unityroom公開ページから取得した6項目評価・評価件数・取得日。`src/data/ratings.json` に自動生成します。
 - `developmentImages`：`src`・`caption`を持つ開発資料。小さな一覧から原寸画像を開けます。
 
 既存作品は `projectOverrides` にslugごとの上書きを追加できます。新作は `additionalProjects` に1件追加すれば一覧・詳細ページが自動生成されます。画像は `public/images/` に保存してください。
@@ -35,7 +35,7 @@ npm run build
 
 ### unityroomのサムネイル更新
 
-`node scripts/sync-thumbnails.mjs` で登録済みunityroom作品の公開サムネイルを再取得します。自分で書いた説明・担当・技術解説は上書きしません。常時API連携ではなく、更新時に画像を取り込み直す方式です。新しいunityroom作品は `imported.json` に出典とslug、`projects.ts` に概要を追加するか、従来どおり `additionalProjects` に追加してください。
+`npm run sync:unityroom` で登録済みunityroom作品の公開サムネイルと6項目評価を再取得します。ビルド時にも自動実行されます。自分で書いた説明・担当・技術解説は上書きしません。常時API連携ではなく、更新・公開時点の値を保存する方式です。新しいunityroom作品は `imported.json` に出典とslug、`projects.ts` に概要を追加するか、従来どおり `additionalProjects` に追加してください。
 
 GIFは元の動きを保持します。`animatedImage` がGIF、`thumbnail` が静止代替画像、`image` がその他のメイン画像です。ON/OFFボタンはありません。OSの「動きを減らす」設定ではHTMLのpicture要素で静止WebPを表示します。JavaScriptは不要です。
 
