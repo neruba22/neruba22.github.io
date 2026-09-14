@@ -49,6 +49,22 @@ export const projectOverrides: Record<string, Partial<Project>> = {
       {src: '/images/library-bookshelf-animation.png', caption: '本棚アニメーションのラフ'},
     ],
   },
+  'hide-evidence': {
+    teamSize: 3,
+    duration: '6日',
+    provisional: false,
+    roles: ['プログラム'],
+    technologies: ['Unity', 'C#', 'Fungus', 'R3'],
+    background: '3作目のunity1week参加作品です。前回の反省を活かし、ゲーム性のあるADVゲームを作りたいと考え、「もうひとつ」というお題から、「もうひとつの姿」となって部屋の証拠をごまかす脱出ゲーム風の作品を制作しました。',
+    technicalOverview: '本作では、初めて設計から実装までの流れを意識して開発を行いました。UI要素を中心に遊ぶゲームのため、MVPを基本とした設計を採用し、会話部分にはOSSのFungusを利用しました。また、各要素の連携にはR3を使用することで、処理同士の依存を抑えながら効率的に実装しました。',
+    reflection: 'その結果、開発途中で大きく手詰まりになることがほとんどなく、前作と比べてスムーズに開発を進めることができました。',
+    recognition: 'unity1week総合評価：445作品中42位',
+    developmentImages: [
+      {src: '/images/hide-evidence-mvp-design.png', caption: 'MVPを基本とした設計図'},
+      {src: '/images/hide-evidence-gimmick-list.png', caption: '証拠ギミックの仕様表'},
+      {src: '/images/hide-evidence-art-rough.png', caption: 'キャットタワーと背景のラフ'},
+    ],
+  },
   icebreak22: {
     teamSize: 2,
     duration: '3日',
