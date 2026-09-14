@@ -23,8 +23,9 @@ npm run build
 - `github`：公開リポジトリのHTTPS URL。未設定時は公開準備中と表示。
 - `technicalNotes`：`title`, `problem`, `solution`, `result` を持つ配列。「課題・実装・結果」として表示。
 - `screenshots`：`public` を起点とする画像パスの配列。
-- `background` / `recognition`：制作背景・作品評価。アイスブレイクの内容と順位は本人提供。
+- `background` / `recognition`：制作背景・作品評価。アイスブレイクと司書ミリィの内容は本人提供。
 - `technicalOverview`：箇条書きにせず掲載する技術説明の本文。
+- `reflection`：制作上の反省と、次の開発に活かす学びをまとめた本文。
 - `ratings` / `ratingCount`：unityroom公開ページの6項目評価と評価件数。取得日とともに更新してください。
 - `developmentImages`：`src`・`caption`を持つ開発資料。小さな一覧から原寸画像を開けます。
 

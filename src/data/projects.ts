@@ -11,6 +11,7 @@ export interface Project {
   recognition?: string;
   developmentImages?: {src: string; caption: string}[];
   technicalOverview?: string;
+  reflection?: string;
   ratings?: {label: string; score: number}[];
   ratingCount?: number;
 }
@@ -30,6 +31,21 @@ const summaries: Record<string, [string, string]> = {
 // 例: s3cr3t_d0r460n: { teamSize: 3, duration: '4日', provisional: false }
 export const projectOverrides: Record<string, Partial<Project>> = {
   s3cr3t_d0r460n: { image: '/images/secret-title.png', screenshots: ['/images/secret-title.png'] },
+  library_ghost: {
+    teamSize: 5,
+    duration: '10日',
+    provisional: false,
+    roles: ['プログラム全般', 'アニメーション全般'],
+    background: '2作目のunity1week参加作品です。以前からADVゲームを作りたいと考えており、「ひく」というお題から「会話を通して記憶を引き出す」ゲームを制作しました。',
+    technicalOverview: 'ADVゲームの制作は初めてだったため、セリフの表示や管理を行う会話システムを一から実装しました。一方で、シナリオ制作に想定以上の時間がかかったことに加え、途中の仕様変更にも大きな修正が必要となり、開発時間が膨らみました。',
+    reflection: '開発規模を大きくしすぎたことと、既存の仕組みを活用せずADV用の会話システムを自作したことが反省点です。この経験から、実装前に必要な機能と変更の可能性を整理し、設計を行ってから開発に入ることの重要性を学びました。',
+    developmentImages: [
+      {src: '/images/library-dialogue-rough.png', caption: '会話画面のラフ'},
+      {src: '/images/library-memory-concept.png', caption: '記憶復元パートの構成案'},
+      {src: '/images/library-character-plan.png', caption: 'キャラクター設定・シナリオ検討資料'},
+      {src: '/images/library-bookshelf-animation.png', caption: '本棚アニメーションのラフ'},
+    ],
+  },
   icebreak22: {
     teamSize: 2,
     duration: '3日',
