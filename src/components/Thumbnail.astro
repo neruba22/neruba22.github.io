@@ -2,5 +2,6 @@
 import type {Project} from '../data/projects';
 interface Props {project:Project;eager?:boolean}
 const {project:p,eager=false}=Astro.props;
+const isLandscape = p.source.includes('store.steampowered.com');
 ---
-<picture>{p.animatedImage&&<source media="(prefers-reduced-motion: reduce)" srcset={p.thumbnail ?? p.image}/>}<img src={p.animatedImage ?? p.thumbnail ?? p.image} alt={p.title+' のサムネイル'} width="512" height="512" loading={eager?'eager':'lazy'} /></picture>
+<picture>{p.animatedImage&&<source media="(prefers-reduced-motion: reduce)" srcset={p.thumbnail ?? p.image}/>}<img class:list={{'is-landscape':isLandscape}} src={p.animatedImage ?? p.thumbnail ?? p.image} alt={p.title+' のサムネイル'} width={isLandscape?'1280':'512'} height={isLandscape?'720':'512'} loading={eager?'eager':'lazy'} /></picture>
