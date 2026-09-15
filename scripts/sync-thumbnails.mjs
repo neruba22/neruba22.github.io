@@ -17,6 +17,8 @@ for(const entry of entries){
   const response=await fetch(pageUrl,{signal:AbortSignal.timeout(20000)});
   if(!response.ok)throw new Error(`${entry.slug}: HTTP ${response.status}`);
   const html=await response.text();
+  const viewCount=Number(html.match(/<div class="title"><i class="far fa-eye"><\/i>閲覧<\/div>\s*<div class="body">([\d,]+)<\/div>/i)?.[1]?.replaceAll(',',''));
+  if(!Number.isInteger(viewCount))throw new Error(`${entry.slug}: view count not found`);
   const chartAttribute=html.match(/<canvas[^>]+key="EvaluationChart"[^>]+data-data="([^"]+)"/i)?.[1];
   if(chartAttribute){
     const chart=JSON.parse(decodeAttribute(chartAttribute));
@@ -28,7 +30,7 @@ for(const entry of entries){
     }
     const scores=labels.map((label,index)=>({label,score:Number(dataset.data[index])}));
     if(scores.some(({score})=>!Number.isFinite(score)||score<0||score>5))throw new Error(`${entry.slug}: invalid evaluation score`);
-    ratings[entry.slug]={ratings:scores,ratingCount:count,ratingUpdatedAt:retrievedAt};
+    ratings[entry.slug]={ratings:scores,ratingCount:count,viewCount,ratingUpdatedAt:retrievedAt};
   }
   const source=html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i)?.[1]?.replaceAll('&amp;','&');
   if(!source)throw new Error(`${entry.slug}: thumbnail not found`);

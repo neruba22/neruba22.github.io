@@ -16,11 +16,26 @@ const ratingDate=p.ratingUpdatedAt?.replace(/^(\d{4})-0?(\d+)-0?(\d+)$/,'$1年$2
     <section id="background" class="detail-section"><h2>制作背景</h2>{p.background?<p>{p.background}</p>:<p class="pending">制作背景は準備中です。</p>}{p.collaborationOverview&&<p>{p.collaborationOverview}</p>}</section>
     <section id="role" class="detail-section"><h2>自分の担当</h2><p class="role-text-detail">{p.roles.join('・')}</p>{p.roleOverview?<p>{p.roleOverview}</p>:<>{p.slug==='library_ghost'&&<p>ゲームのプログラムと、作中で使用するアニメーションの制作をすべて担当しました。</p>}{p.slug==='summer'&&<p>制作中の本作品で、プログラムとシナリオを担当しています。</p>}</>}</section>
     <section id="technology" class="detail-section"><h2>技術的に工夫した箇所</h2>{p.technicalOverview?<p>{p.technicalOverview}</p>:p.technicalNotes.length?p.technicalNotes.map(note=><article class="tech-note"><h3>{note.title}</h3><dl><dt>課題</dt><dd>{note.problem}</dd><dt>実装・工夫</dt><dd>{note.solution}</dd><dt>結果</dt><dd>{note.result}</dd></dl></article>):<p class="pending">技術解説は準備中です。</p>}{p.reflection&&<p>{p.reflection}</p>}</section>
-    {p.externalCoverage?.length&&<section id="coverage" class="detail-section coverage-section"><h2>外部からの反響</h2><div class="coverage-list">{p.externalCoverage.map(item=><article class="coverage-item"><p class="coverage-label">{item.label}</p><p>{item.summary}</p><div class="coverage-links">{item.links.map(link=><a href={link.url} target="_blank" rel="noreferrer">{link.title} ↗<span class="sr-only">（新しいタブ）</span></a>)}</div></article>)}</div></section>}
-    <section id="ratings" class="detail-section ratings-section"><div class="ratings-heading"><h2>unityroom評価</h2>{p.ratings?.length&&<p>{p.ratingCount}件の平均 / 5点満点</p>}</div>{p.ratings?.length?<><table><tbody>{p.ratings.map(rating=><tr><th scope="row">{rating.label}</th><td><span class="rating-track"><span style={`width:${(rating.score/5*100).toFixed(2)}%`}></span></span></td><td>{rating.score.toFixed(3)}</td></tr>)}</tbody></table><p class="ratings-note">{ratingDate}にunityroom公開ページから取得。ゲームジャムの総合順位とは別の評価です。</p></>:<p class="pending">unityroom公開作品ではないため、評価項目はありません。</p>}</section>
+    {p.externalCoverage?.length&&<section id="coverage" class="detail-section coverage-section"><h2>外部からの反響</h2><div class="coverage-list">{p.externalCoverage.map(item=><article class="coverage-item"><p class="coverage-label">{item.label}</p><div class="coverage-content"><p>{item.summary}</p>{item.links.some(link=>link.youtubeId)&&<div class="video-grid">{item.links.filter(link=>link.youtubeId).map(link=><div class="video-card"><div class="video-frame"><button class="video-poster" type="button" data-youtube-id={link.youtubeId} data-youtube-title={link.title} aria-label={`${link.title}をこのページで再生`}><img src={`https://i.ytimg.com/vi/${link.youtubeId}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy"/><span aria-hidden="true">▶</span></button></div><a href={link.url} target="_blank" rel="noreferrer">{link.title} ↗<span class="sr-only">（新しいタブ）</span></a></div>)}</div>}<div class="coverage-links">{item.links.filter(link=>!link.youtubeId).map(link=><a href={link.url} target="_blank" rel="noreferrer">{link.title} ↗<span class="sr-only">（新しいタブ）</span></a>)}</div></div></article>)}</div></section>}
+    <section id="ratings" class="detail-section ratings-section"><div class="ratings-heading"><h2>unityroom評価</h2>{p.ratings?.length&&<p>{p.viewCount?.toLocaleString('ja-JP')}回閲覧 / {p.ratingCount}件の評価</p>}</div>{p.ratings?.length?<><table><tbody>{p.ratings.map(rating=><tr><th scope="row">{rating.label}</th><td><span class="rating-track"><span style={`width:${(rating.score/5*100).toFixed(2)}%`}></span></span></td><td>{rating.score.toFixed(3)}</td></tr>)}</tbody></table><p class="ratings-note">{ratingDate}にunityroom公開ページから取得。ゲームジャムの総合順位とは別の評価です。</p></>:<p class="pending">unityroom公開作品ではないため、評価項目はありません。</p>}</section>
     <section id="development" class="detail-section"><h2>開発中の資料</h2>{p.developmentImages?.length?<div class="development-gallery">{p.developmentImages.map(item=><figure><a href={item.src} target="_blank" rel="noreferrer" aria-label={item.caption+'を拡大（新しいタブ）'}><img src={item.src} alt={item.caption} width="240" height="180" loading="lazy"/></a><figcaption>{item.caption}</figcaption></figure>)}</div>:<p class="pending">開発中の資料は準備中です。</p>}</section>
     <section id="code" class="detail-section"><h2>使用技術・コード</h2><p>{p.technologies.join(' / ')}</p>{p.github?<a class="code-link" href={p.github} target="_blank" rel="noreferrer">GitHubでコードを見る ↗<span class="sr-only">（新しいタブ）</span></a>:<p class="pending">GitHubコード：公開準備中</p>}</section>
     <section id="screens" class="detail-section gallery"><h2>ゲーム画面</h2>{p.screenshots.length>0?p.screenshots.map((src,i)=><a href={src} target="_blank" rel="noreferrer" aria-label={'ゲーム画面 '+(i+1)+' を拡大（新しいタブ）'}><img src={src} alt={p.title+' ゲーム画面 '+(i+1)} width="1920" height="1080" loading="lazy"/></a>):<p class="pending">追加のゲーム画面は準備中です。</p>}</section>
   </div></div><div class="detail-end"><a href="/#works">← すべての作品に戻る</a></div>
   </div>
 </Layout>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.video-poster').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const id=button.dataset.youtubeId;
+      if(!id)return;
+      const iframe=document.createElement('iframe');
+      iframe.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+      iframe.title=button.dataset.youtubeTitle??'YouTube動画';
+      iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.referrerPolicy='strict-origin-when-cross-origin';
+      iframe.allowFullscreen=true;
+      button.replaceWith(iframe);
+    });
+  });
+</script>

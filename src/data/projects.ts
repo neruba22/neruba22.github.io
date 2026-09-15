@@ -17,11 +17,12 @@ export interface Project {
   collaborationOverview?: string;
   ratings?: {label: string; score: number}[];
   ratingCount?: number;
+  viewCount?: number;
   ratingUpdatedAt?: string;
   externalCoverage?: {
     label: string;
     summary: string;
-    links: {title: string; url: string}[];
+    links: {title: string; url: string; youtubeId?: string}[];
   }[];
 }
 // 作品追加はこの配列に1件追加するだけ。詳細ページ・一覧が自動生成されます。
@@ -52,10 +53,9 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     externalCoverage: [
       {
         label: 'プレイ・実況',
-        summary: 'unityroomで約2.7万回閲覧。実況動画も約7万回再生されています。',
+        summary: '実況動画が約7万回再生されています。unityroomの閲覧数は、下の評価欄に最新取得値を掲載しています。',
         links: [
-          {title: 'unityroom作品ページ', url: 'https://unityroom.com/games/rgb_white_hacker'},
-          {title: 'けんぼーさんの実況動画', url: 'https://youtu.be/uimxXZbo110'},
+          {title: 'けんぼーさんの実況動画', url: 'https://youtu.be/uimxXZbo110', youtubeId: 'uimxXZbo110'},
         ],
       },
       {
@@ -78,17 +78,11 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     roleOverview: 'エンジニアとシナリオを担当しました。限られた制作期間の中で、追加したパズルが既存のADV部分と自然につながるようゲーム構成を見直し、制作途中の仕様変更に対応しました。',
     technicalOverview: 'この作品からゲーム全体の設計を自分で行い、実装には生成AIを全面的に活用しています。ただし、AIに実装を任せきるのではなく、事前にクラス構成や責務、依存関係を整理したうえで実装を進めました。',
     reflection: '生成されたコードについても実装単位でレビューを行い、処理の意図や依存関係を自分で追える状態を維持しています。AIを実装速度を高めるための手段として活用しつつ、設計やコード品質については自分で判断できる開発方法を意識しました。',
-    recognition: 'unityroom閲覧数：5.7万回以上 / 実況動画：約59万回再生',
     externalCoverage: [
-      {
-        label: 'プレイ・評価',
-        summary: 'unityroomで5.7万回以上閲覧され、139件の評価が寄せられています。',
-        links: [{title: 'unityroom作品ページ', url: 'https://unityroom.com/games/ntr_succubus'}],
-      },
       {
         label: '実況動画',
         summary: 'けんぼーさんの実況動画が約59万回再生されています。',
-        links: [{title: 'YouTubeで実況を見る', url: 'https://www.youtube.com/watch?v=1VHGVmvJ1uE'}],
+        links: [{title: 'けんぼーさんの実況動画', url: 'https://www.youtube.com/watch?v=1VHGVmvJ1uE', youtubeId: '1VHGVmvJ1uE'}],
       },
     ],
     developmentImages: [
@@ -127,9 +121,9 @@ export const projectOverrides: Record<string, Partial<Project>> = {
         label: '実況動画',
         summary: '複数の実況動画が公開され、合計再生数は50万回を超えています。',
         links: [
-          {title: 'ピロさん（約32万回）', url: 'https://www.youtube.com/watch?v=SFDfv7TFvAk'},
-          {title: 'けんぼーさん（約12万回）', url: 'https://youtu.be/hVqN8nRbnd0'},
-          {title: 'ホワイトさん（約9万回）', url: 'https://youtu.be/GBKDzF_sPP8'},
+          {title: 'ピロさん（約32万回）', url: 'https://www.youtube.com/watch?v=SFDfv7TFvAk', youtubeId: 'SFDfv7TFvAk'},
+          {title: 'けんぼーさん（約12万回）', url: 'https://youtu.be/hVqN8nRbnd0', youtubeId: 'hVqN8nRbnd0'},
+          {title: 'ホワイトさん（約9万回）', url: 'https://youtu.be/GBKDzF_sPP8', youtubeId: 'GBKDzF_sPP8'},
         ],
       },
       {
@@ -220,7 +214,6 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     ],
   },
   summer: {
-    recognition: '複数のゲームメディアで単独記事掲載 / gamebiz週間アクセスランキング3位',
     externalCoverage: [
       {
         label: 'メディア掲載',
