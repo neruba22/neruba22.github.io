@@ -64,6 +64,18 @@ export const projectOverrides: Record<string, Partial<Project>> = {
       {src: '/images/ntr-puzzle-concept.png', caption: '攻撃と感染のルールを整理した初期案'},
     ],
   },
+  melt: {
+    teamSize: 3,
+    duration: '3日',
+    provisional: false,
+    roles: ['エンジニア'],
+    background: '週末ゲームジャムで制作した作品です。お題「増えると減る」から、「ウィンドウが増えるので、×ボタンを押して減らしていく」というゲームを制作しました。',
+    technicalOverview: 'アニメーション制作では、アート担当が動きの時間や完成イメージを共有しやすいよう、GIF形式で素材を納品していました。そこで、GIFからUnity上で使用するAnimator・AnimationClipを生成できる拡張ツールを作成し、素材の組み込み作業を効率化しました。ツールは他作品でも利用できるよう、汎用的に使用できる形で実装しています。',
+    reflection: 'また、作品のテーマに合わせてポストプロセスを使用し、古いPCモニターを思わせる画面表現を実装しました。ゲームの仕組みだけでなく、画面全体から作品の雰囲気が伝わるよう演出面にも取り組みました。',
+    developmentImages: [
+      {src: '/images/melt-development.png', caption: '古いPCモニターをイメージした画面表現の開発途中画像'},
+    ],
+  },
   s3cr3t_d0r460n: {
     image: '/images/secret-title.png',
     screenshots: ['/images/secret-title.png'],
