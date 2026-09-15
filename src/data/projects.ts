@@ -18,6 +18,11 @@ export interface Project {
   ratings?: {label: string; score: number}[];
   ratingCount?: number;
   ratingUpdatedAt?: string;
+  externalCoverage?: {
+    label: string;
+    summary: string;
+    links: {title: string; url: string}[];
+  }[];
 }
 // 作品追加はこの配列に1件追加するだけ。詳細ページ・一覧が自動生成されます。
 // 人数・期間は依頼に基づく仮値です。確認後 provisional を false にしてください。
@@ -44,6 +49,21 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     technicalOverview: '企画では「第三者に紹介・拡散してもらえるゲーム」を意識しました。YouTubeやXで偶然目にした際に興味を持てるか、ゲームの仕組みだけでも続きを見たくなるかを考え、「プレイヤーがミスをすると少女の人格が消失する」というコンセプトを考案しました。さらに、プレイ中に長く表示されるキャラクター画面のクオリティを高めるため、Spineを使用したアニメーション制作も担当しました。',
     reflection: '限られた制作期間の中で、企画・実装支援・ビジュアルの複数領域から作品の完成度向上に貢献しました。',
     recognition: 'unity1week総合評価：600作品中44位 / Xの作品紹介投稿：約7,000いいね',
+    externalCoverage: [
+      {
+        label: 'プレイ・実況',
+        summary: 'unityroomで約2.7万回閲覧。実況動画も約7万回再生されています。',
+        links: [
+          {title: 'unityroom作品ページ', url: 'https://unityroom.com/games/rgb_white_hacker'},
+          {title: 'けんぼーさんの実況動画', url: 'https://youtu.be/uimxXZbo110'},
+        ],
+      },
+      {
+        label: '第三者レビュー',
+        summary: 'ゲーム内容とプレイ体験を紹介する感想記事が公開されています。',
+        links: [{title: 'noteのプレイ感想記事', url: 'https://note.com/kanon220309/n/n41366c9f621b'}],
+      },
+    ],
     developmentImages: [
       {src: '/images/rgb-question-data.png', caption: '出題内容と正解条件を管理するデータ表'},
       {src: '/images/rgb-design-notes.png', caption: 'ゲーム体験・UI・改善方針を整理した企画メモ'},
@@ -58,6 +78,19 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     roleOverview: 'エンジニアとシナリオを担当しました。限られた制作期間の中で、追加したパズルが既存のADV部分と自然につながるようゲーム構成を見直し、制作途中の仕様変更に対応しました。',
     technicalOverview: 'この作品からゲーム全体の設計を自分で行い、実装には生成AIを全面的に活用しています。ただし、AIに実装を任せきるのではなく、事前にクラス構成や責務、依存関係を整理したうえで実装を進めました。',
     reflection: '生成されたコードについても実装単位でレビューを行い、処理の意図や依存関係を自分で追える状態を維持しています。AIを実装速度を高めるための手段として活用しつつ、設計やコード品質については自分で判断できる開発方法を意識しました。',
+    recognition: 'unityroom閲覧数：5.7万回以上 / 実況動画：約59万回再生',
+    externalCoverage: [
+      {
+        label: 'プレイ・評価',
+        summary: 'unityroomで5.7万回以上閲覧され、139件の評価が寄せられています。',
+        links: [{title: 'unityroom作品ページ', url: 'https://unityroom.com/games/ntr_succubus'}],
+      },
+      {
+        label: '実況動画',
+        summary: 'けんぼーさんの実況動画が約59万回再生されています。',
+        links: [{title: 'YouTubeで実況を見る', url: 'https://www.youtube.com/watch?v=1VHGVmvJ1uE'}],
+      },
+    ],
     developmentImages: [
       {src: '/images/ntr-puzzle-flow-early.png', caption: 'パズルの基本ルールと序盤ターンの検討資料'},
       {src: '/images/ntr-puzzle-flow-late.png', caption: '感染が広がる後半ターンの検討資料'},
@@ -89,6 +122,30 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     technicalOverview: 'プログラム面では、過去作『急いで証拠隠さなきゃ！』で実装したコードを再利用することで、開発時間を短縮しました。この経験から、過去に書いたコードを資産として再利用できるように設計することを意識するようになりました。',
     reflection: '本作で実装したパネル開閉機能やXへの投稿機能などは、他のプロジェクトでも利用できるようコンポーネント単位で切り出してライブラリ化しており、必要なときにすぐ導入できる状態にしています。',
     recognition: '本作に関連するYouTube動画の合計再生数：50万回以上',
+    externalCoverage: [
+      {
+        label: '実況動画',
+        summary: '複数の実況動画が公開され、合計再生数は50万回を超えています。',
+        links: [
+          {title: 'ピロさん（約32万回）', url: 'https://www.youtube.com/watch?v=SFDfv7TFvAk'},
+          {title: 'けんぼーさん（約12万回）', url: 'https://youtu.be/hVqN8nRbnd0'},
+          {title: 'ホワイトさん（約9万回）', url: 'https://youtu.be/GBKDzF_sPP8'},
+        ],
+      },
+      {
+        label: '攻略情報',
+        summary: '第三者による全10ENDの攻略チャートと、個人ブログの全END攻略記事が作成されています。',
+        links: [
+          {title: 'Gamerch攻略ページ', url: 'https://gamerch.com/biim/965743'},
+          {title: '個人ブログの攻略記事', url: 'https://turaturablog.blogspot.com/2026/03/Secret-Dra.kouryaku.html'},
+        ],
+      },
+      {
+        label: 'ユーザー発信',
+        summary: '作品を扱ったPixiv百科事典の記事が作成されています。',
+        links: [{title: 'Pixiv百科事典', url: 'https://dic.pixiv.net/a/%E7%A7%98%E5%AF%86%E3%82%92%E3%81%95%E3%81%8C%E3%81%95%E3%81%AA%E3%81%84%E3%81%A7%21'}],
+      },
+    ],
     developmentImages: [
       {src: '/images/secret-story-board.png', caption: 'ゲーム企画・シナリオ構成の検討ボード'},
       {src: '/images/secret-opening-rough.png', caption: 'オープニング画面のラフ'},
@@ -120,6 +177,13 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     technicalOverview: '本作では、初めて設計から実装までの流れを意識して開発を行いました。UI要素を中心に遊ぶゲームのため、MVPを基本とした設計を採用し、会話部分にはOSSのFungusを利用しました。また、各要素の連携にはR3を使用することで、処理同士の依存を抑えながら効率的に実装しました。',
     reflection: 'その結果、開発途中で大きく手詰まりになることがほとんどなく、前作と比べてスムーズに開発を進めることができました。',
     recognition: 'unity1week総合評価：445作品中42位',
+    externalCoverage: [
+      {
+        label: '攻略情報',
+        summary: '第三者による、100秒以内での進行をまとめた詳細な攻略チャートが作成されています。',
+        links: [{title: 'Gamerch攻略ページ', url: 'https://gamerch.com/biim/956790'}],
+      },
+    ],
     developmentImages: [
       {src: '/images/hide-evidence-mvp-design.png', caption: 'MVPを基本とした設計図'},
       {src: '/images/hide-evidence-gimmick-list.png', caption: '証拠ギミックの仕様表'},
@@ -153,6 +217,29 @@ export const projectOverrides: Record<string, Partial<Project>> = {
       {src: '/images/icebreak-development.png', caption: '開発途中のゲーム画面'},
       {src: '/images/icebreak-parts.png', caption: 'パーツ形状の検討メモ'},
       {src: '/images/icebreak-flow.png', caption: 'ステージ遷移の構成図'},
+    ],
+  },
+  summer: {
+    recognition: '複数のゲームメディアで単独記事掲載 / gamebiz週間アクセスランキング3位',
+    externalCoverage: [
+      {
+        label: 'メディア掲載',
+        summary: 'Steamストア公開やイベント出展について、複数のゲームメディアで紹介されています。',
+        links: [
+          {title: 'Game*Spark 単独記事', url: 'https://www.gamespark.jp/article/2026/05/05/166043.html'},
+          {title: '電ファミニコゲーマー', url: 'https://news.denfaminicogamer.jp/news/2605042b'},
+          {title: 'gamebiz 単独記事', url: 'https://gamebiz.jp/news/425377'},
+          {title: '4Gamer イベントレポート', url: 'https://www.4gamer.net/games/991/G999110/20260513037/'},
+        ],
+      },
+      {
+        label: '選出・ランキング',
+        summary: 'Game*Spark「今週のインディー3選」に選出。gamebiz週間アクセスランキングで3位を記録しました。',
+        links: [
+          {title: 'Game*Spark 今週のインディー3選', url: 'https://www.gamespark.jp/article/2026/05/17/166523.html'},
+          {title: 'gamebiz週間アクセスランキング', url: 'https://gamebiz.jp/news/425563'},
+        ],
+      },
     ],
   },
 };
