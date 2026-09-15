@@ -3,5 +3,6 @@ import type {Project} from '../data/projects';
 import Thumbnail from './Thumbnail.astro';
 interface Props {project:Project;index:number}
 const {project:p,index}=Astro.props;
+const isLandscape = p.source.includes('store.steampowered.com');
 ---
-<article class="work-card"><a href={'/works/'+p.slug+'/'}><div class="thumbnail"><Thumbnail project={p} eager={index<6}/></div><h3>{p.title}</h3></a><p class="work-credit">{p.roles.join('・')}</p>{p.status==='制作中'&&<p class="work-status">制作中 · Steam</p>}</article>
+<article class:list={['work-card', {'work-card--landscape': isLandscape}]}><a href={'/works/'+p.slug+'/'}><div class="thumbnail"><Thumbnail project={p} eager={index<6}/></div><h3>{p.title}</h3></a><p class="work-credit">{p.roles.join('・')}</p>{p.status==='制作中'&&<p class="work-status">制作中</p>}</article>

@@ -34,6 +34,36 @@ const summaries: Record<string, [string, string]> = {
 };
 // 例: s3cr3t_d0r460n: { teamSize: 3, duration: '4日', provisional: false }
 export const projectOverrides: Record<string, Partial<Project>> = {
+  rgb_white_hacker: {
+    teamSize: 6,
+    duration: '7日間',
+    provisional: false,
+    roles: ['企画全般', 'アニメーション', 'エンジニア補助'],
+    background: '5作目のunity1week参加作品です。制作時間を十分に確保できなかったため、今回は企画・エンジニア補助・アニメーションを担当しました。お題「しろ」から、「赤・青・緑を混ぜて白を作る」という発想をもとに、色の組み合わせを覚えて回答する短期記憶ゲームを制作しました。',
+    roleOverview: 'エンジニア補助では、自作ライブラリをチーム内に共有し、汎用的な処理の実装を担当しました。また、メインエンジニアがWeb開発を中心に経験していたため、ゲーム開発における設計方針や実装方法についても共有しながら開発を進めました。',
+    technicalOverview: '企画では「第三者に紹介・拡散してもらえるゲーム」を意識しました。YouTubeやXで偶然目にした際に興味を持てるか、ゲームの仕組みだけでも続きを見たくなるかを考え、「プレイヤーがミスをすると少女の人格が消失する」というコンセプトを考案しました。さらに、プレイ中に長く表示されるキャラクター画面のクオリティを高めるため、Spineを使用したアニメーション制作も担当しました。',
+    reflection: '限られた制作期間の中で、企画・実装支援・ビジュアルの複数領域から作品の完成度向上に貢献しました。',
+    recognition: 'unity1week総合評価：600作品中44位 / Xの作品紹介投稿：約7,000いいね',
+    developmentImages: [
+      {src: '/images/rgb-question-data.png', caption: '出題内容と正解条件を管理するデータ表'},
+      {src: '/images/rgb-design-notes.png', caption: 'ゲーム体験・UI・改善方針を整理した企画メモ'},
+    ],
+  },
+  ntr_succubus: {
+    teamSize: 3,
+    duration: '7日',
+    provisional: false,
+    roles: ['エンジニア', 'シナリオ'],
+    background: '4作目のunity1week参加作品です。お題「うら」から、「パーティをうらぎらせる」をテーマにしたパズルADVを制作しました。当初はADVのみで制作を進めていましたが、アート担当から「何か遊べる要素が欲しい」という意見があり、制作途中からパズル要素を追加しました。',
+    roleOverview: 'エンジニアとシナリオを担当しました。限られた制作期間の中で、追加したパズルが既存のADV部分と自然につながるようゲーム構成を見直し、制作途中の仕様変更に対応しました。',
+    technicalOverview: 'この作品からゲーム全体の設計を自分で行い、実装には生成AIを全面的に活用しています。ただし、AIに実装を任せきるのではなく、事前にクラス構成や責務、依存関係を整理したうえで実装を進めました。',
+    reflection: '生成されたコードについても実装単位でレビューを行い、処理の意図や依存関係を自分で追える状態を維持しています。AIを実装速度を高めるための手段として活用しつつ、設計やコード品質については自分で判断できる開発方法を意識しました。',
+    developmentImages: [
+      {src: '/images/ntr-puzzle-flow-early.png', caption: 'パズルの基本ルールと序盤ターンの検討資料'},
+      {src: '/images/ntr-puzzle-flow-late.png', caption: '感染が広がる後半ターンの検討資料'},
+      {src: '/images/ntr-puzzle-concept.png', caption: '攻撃と感染のルールを整理した初期案'},
+    ],
+  },
   s3cr3t_d0r460n: {
     image: '/images/secret-title.png',
     screenshots: ['/images/secret-title.png'],
