@@ -214,6 +214,13 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     ],
   },
   summer: {
+    teamSize: 3,
+    duration: '7か月',
+    provisional: false,
+    roles: ['プログラム', 'シナリオ'],
+    technologies: ['Unity', 'C#', 'Naninovel'],
+    roleOverview: 'プログラムとシナリオを担当しています。',
+    technicalOverview: 'セーブ・ロードやバックログなど、ノベルゲーム制作に必要な機能を豊富に備えたNaninovelを用いて制作しています。基本的なADV機能はNaninovelを活用しつつ、作品固有の演出や機能については独自に拡張しています。例えば、Naninovelのカスタムコマンドを実装し、シナリオ上からカメラのパン・ティルトを制御できる機能を追加しました。既存フレームワークをそのまま利用するだけでなく、作品の要件に合わせて拡張しながら開発しています。',
     externalCoverage: [
       {
         label: 'メディア掲載',
