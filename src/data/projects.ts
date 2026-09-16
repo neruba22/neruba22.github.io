@@ -6,6 +6,7 @@ export interface Project {
   source: string; genre: string; status: '公開中' | '制作中';
   teamSize: number; duration: string; provisional: boolean;
   roles: string[]; technologies: string[]; github?: string;
+  codeVisibilityNote?: string;
   technicalNotes: { title: string; problem: string; solution: string; result: string }[];
   screenshots: string[];
   background?: string;
@@ -49,7 +50,8 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     roleOverview: 'エンジニア補助では、自作ライブラリをチーム内に共有し、汎用的な処理の実装を担当しました。また、メインエンジニアがWeb開発を中心に経験していたため、ゲーム開発における設計方針や実装方法についても共有しながら開発を進めました。',
     technicalOverview: '企画では「第三者に紹介・拡散してもらえるゲーム」を意識しました。YouTubeやXで偶然目にした際に興味を持てるか、ゲームの仕組みだけでも続きを見たくなるかを考え、「プレイヤーがミスをすると少女の人格が消失する」というコンセプトを考案しました。さらに、プレイ中に長く表示されるキャラクター画面のクオリティを高めるため、Spineを使用したアニメーション制作も担当しました。',
     reflection: '限られた制作期間の中で、企画・実装支援・ビジュアルの複数領域から作品の完成度向上に貢献しました。',
-    recognition: 'unity1week総合評価：600作品中44位 / Xの作品紹介投稿：約7,000いいね',
+    recognition: 'unity1week総合評価：600作品中44位',
+    codeVisibilityNote: '担当範囲に他メンバーの実装が含まれるため、ソースコードは非公開です。',
     externalCoverage: [
       {
         label: 'プレイ・実況',
@@ -75,6 +77,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     provisional: false,
     roles: ['エンジニア', 'シナリオ'],
     technologies: ['Unity', 'C#', 'R3', 'UniTask', 'UIEffect', 'DOTween Pro'],
+    github: 'https://github.com/neruba22/NeruGameScripts/tree/main/NTRSuccubus',
     background: '4作目のunity1week参加作品です。お題「うら」から、「パーティをうらぎらせる」をテーマにしたパズルADVを制作しました。当初はADVのみで制作を進めていましたが、アート担当から「何か遊べる要素が欲しい」という意見があり、制作途中からパズル要素を追加しました。',
     roleOverview: 'エンジニアとシナリオを担当しました。限られた制作期間の中で、追加したパズルが既存のADV部分と自然につながるようゲーム構成を見直し、制作途中の仕様変更に対応しました。',
     technicalOverview: 'この作品からゲーム全体の設計を自分で行い、実装には生成AIを全面的に活用しています。ただし、AIに実装を任せきるのではなく、事前にクラス構成や責務、依存関係を整理したうえで実装を進めました。',
@@ -98,6 +101,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     provisional: false,
     roles: ['エンジニア'],
     technologies: ['Unity', 'C#', 'R3', 'UniTask', 'UIEffect', 'DOTween Pro'],
+    github: 'https://github.com/neruba22/NeruGameScripts/tree/main/SystemMelt',
     background: '週末ゲームジャムで制作した作品です。お題「増えると減る」から、「ウィンドウが増えるので、×ボタンを押して減らしていく」というゲームを制作しました。',
     technicalOverview: 'アニメーション制作では、アート担当が動きの時間や完成イメージを共有しやすいよう、GIF形式で素材を納品していました。そこで、GIFからUnity上で使用するAnimator・AnimationClipを生成できる拡張ツールを作成し、素材の組み込み作業を効率化しました。ツールは他作品でも利用できるよう、汎用的に使用できる形で実装しています。',
     reflection: 'また、作品のテーマに合わせてポストプロセスを使用し、古いPCモニターを思わせる画面表現を実装しました。ゲームの仕組みだけでなく、画面全体から作品の雰囲気が伝わるよう演出面にも取り組みました。',
@@ -118,6 +122,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     technicalOverview: 'プログラム面では、過去作『急いで証拠隠さなきゃ！』で実装したコードを再利用することで、開発時間を短縮しました。この経験から、過去に書いたコードを資産として再利用できるように設計することを意識するようになりました。',
     reflection: '本作で実装したパネル開閉機能やXへの投稿機能などは、他のプロジェクトでも利用できるようコンポーネント単位で切り出してライブラリ化しており、必要なときにすぐ導入できる状態にしています。',
     recognition: '本作に関連するYouTube動画の合計再生数：50万回以上',
+    codeVisibilityNote: '製品化を予定しているため、ソースコードは非公開です。',
     externalCoverage: [
       {
         label: '実況動画',
@@ -152,6 +157,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     duration: '10日',
     provisional: false,
     roles: ['プログラム', 'アニメーション'],
+    github: 'https://github.com/neruba22/NeruGameScripts/tree/main/LibraryGhost',
     background: '2作目のunity1week参加作品です。以前からADVゲームを作りたいと考えており、「ひく」というお題から「会話を通して記憶を引き出す」ゲームを制作しました。',
     technicalOverview: 'ADVゲームの制作は初めてだったため、セリフの表示や管理を行う会話システムを一から実装しました。一方で、シナリオ制作に想定以上の時間がかかったことに加え、途中の仕様変更にも大きな修正が必要となり、開発時間が膨らみました。',
     reflection: '開発規模を大きくしすぎたことと、既存の仕組みを活用せずADV用の会話システムを自作したことが反省点です。この経験から、実装前に必要な機能と変更の可能性を整理し、設計を行ってから開発に入ることの重要性を学びました。',
@@ -169,6 +175,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     provisional: false,
     roles: ['プログラム'],
     technologies: ['Unity', 'C#', 'Fungus', 'R3'],
+    github: 'https://github.com/neruba22/NeruGameScripts/tree/main/HideEvidence',
     background: '3作目のunity1week参加作品です。前回の反省を活かし、ゲーム性のあるADVゲームを作りたいと考え、「もうひとつ」というお題から、「もうひとつの姿」となって部屋の証拠をごまかす脱出ゲーム風の作品を制作しました。',
     technicalOverview: '本作では、初めて設計から実装までの流れを意識して開発を行いました。UI要素を中心に遊ぶゲームのため、MVPを基本とした設計を採用し、会話部分にはOSSのFungusを利用しました。また、各要素の連携にはR3を使用することで、処理同士の依存を抑えながら効率的に実装しました。',
     reflection: 'その結果、開発途中で大きく手詰まりになることがほとんどなく、前作と比べてスムーズに開発を進めることができました。',
@@ -192,6 +199,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     provisional: false,
     roles: ['プログラム'],
     technologies: ['Unity', 'C#', 'R3', 'UniTask', 'UIEffect', 'LitMotion'],
+    github: 'https://github.com/neruba22/NeruGameScripts/tree/main/Ozyousama',
     background: '2日間のゲームジャムで制作した作品です。「世界の中心はあなた」というお題から、わがままなお嬢さまの要求に応えていくミニゲームを制作しました。',
     collaborationOverview: '初めて友人以外のメンバーとチーム開発を行いました。テキストを中心としたコミュニケーションだったため、少しでも進捗があれば動画を共有するなど、こまめな報告・連絡・相談を意識して開発を進めました。',
     technicalOverview: '本作ではOSSのUIEffectを初めて導入し、画面演出を強化しました。また、これまでアニメーションには主にDOTween Proを使用していましたが、軽量なアニメーションライブラリであるLitMotionを知り、本作で初めて採用しました。そのほか、R3とUniTaskを使用しています。',
@@ -206,6 +214,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     teamSize: 2,
     duration: '3日',
     provisional: false,
+    github: 'https://github.com/neruba22/NeruGameScripts/tree/main/IceBreak',
     background: '初めて制作し、一般公開したゲームジャム作品です。お題「あい」から氷（アイス）をモチーフに、ペンギンを陸地へ届けるパズルゲームを制作しました。初制作ながら、操作の気持ちよさやテンポなど、ユーザビリティを意識して取り組みました。',
     recognition: 'ゲームジャム総合評価：412作品中28位',
     technicalOverview: '初制作ながら、繰り返し遊んでも単調にならない手触りを意識しました。氷を壊した際のSEをランダム化して爽快感を保ち、背景では雪の結晶を動かして、パズルを考えている間も画面に変化が生まれるようにしています。また、クリア時にはSEと短い演出を入れ、達成感を伝えながらも次のステージまで長く待たせないテンポに調整しました。',
@@ -221,6 +230,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     provisional: false,
     roles: ['プログラム', 'シナリオ'],
     technologies: ['Unity', 'C#', 'Naninovel', 'R3', 'UniTask', 'UIEffect', 'DOTween Pro'],
+    codeVisibilityNote: '製品化を予定しているため、ソースコードは非公開です。',
     roleOverview: 'プログラムとシナリオを担当しています。',
     technicalOverview: 'セーブ・ロードやバックログなど、ノベルゲーム制作に必要な機能を豊富に備えたNaninovelを用いて制作しています。基本的なADV機能はNaninovelを活用しつつ、作品固有の演出や機能については独自に拡張しています。例えば、Naninovelのカスタムコマンドを実装し、シナリオ上からカメラのパン・ティルトを制御できる機能を追加しました。既存フレームワークをそのまま利用するだけでなく、作品の要件に合わせて拡張しながら開発しています。',
     externalCoverage: [
