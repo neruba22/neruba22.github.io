@@ -27,7 +27,7 @@ export interface Project {
   }[];
 }
 // 作品追加はこの配列に1件追加するだけ。詳細ページ・一覧が自動生成されます。
-// 人数・期間は依頼に基づく仮値です。確認後 provisional を false にしてください。
+// 作品情報は確認済みの値だけを表示します。
 const summaries: Record<string, [string, string]> = {
   s3cr3t_d0r460n: ['探索アドベンチャー', 'クラスメイト・ティアの部屋を調べ、隠された秘密に近づく探索アドベンチャー。見つけたアイテムの組み合わせによって、10種類のエンディングへ分岐します。'],
   rgb_white_hacker: ['パズル / アドベンチャー', 'ハッキングされた少女型アンドロイド「こね」を救うゲーム。オペレーターとして正しいワクチンを見極め、人格OSへの侵食に対処します。'],
@@ -43,11 +43,11 @@ const summaries: Record<string, [string, string]> = {
 export const projectOverrides: Record<string, Partial<Project>> = {
   rgb_white_hacker: {
     teamSize: 6,
-    duration: '7日間',
+    duration: '7日',
     provisional: false,
-    roles: ['企画全般', 'アニメーション', 'エンジニア補助'],
-    background: '5作目のunity1week参加作品です。制作時間を十分に確保できなかったため、今回は企画・エンジニア補助・アニメーションを担当しました。お題「しろ」から、「赤・青・緑を混ぜて白を作る」という発想をもとに、色の組み合わせを覚えて回答する短期記憶ゲームを制作しました。',
-    roleOverview: 'エンジニア補助では、自作ライブラリをチーム内に共有し、汎用的な処理の実装を担当しました。また、メインエンジニアがWeb開発を中心に経験していたため、ゲーム開発における設計方針や実装方法についても共有しながら開発を進めました。',
+    roles: ['企画全般', 'アニメーション', 'プログラム補助'],
+    background: '5作目のunity1week参加作品です。制作時間を十分に確保できなかったため、今回は企画・プログラム補助・アニメーションを担当しました。お題「しろ」から、「赤・青・緑を混ぜて白を作る」という発想をもとに、色の組み合わせを覚えて回答する短期記憶ゲームを制作しました。',
+    roleOverview: 'プログラム補助では、自作ライブラリをチーム内に共有し、汎用的な処理の実装を担当しました。また、メインプログラマーがWeb開発を中心に経験していたため、ゲーム開発における設計方針や実装方法についても共有しながら開発を進めました。',
     technicalOverview: '企画では「第三者に紹介・拡散してもらえるゲーム」を意識しました。YouTubeやXで偶然目にした際に興味を持てるか、ゲームの仕組みだけでも続きを見たくなるかを考え、「プレイヤーがミスをすると少女の人格が消失する」というコンセプトを考案しました。さらに、プレイ中に長く表示されるキャラクター画面のクオリティを高めるため、Spineを使用したアニメーション制作も担当しました。',
     reflection: '限られた制作期間の中で、企画・実装支援・ビジュアルの複数領域から作品の完成度向上に貢献しました。',
     recognition: 'unity1week総合評価：600作品中44位',
@@ -75,11 +75,11 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     teamSize: 3,
     duration: '7日',
     provisional: false,
-    roles: ['エンジニア', 'シナリオ'],
+    roles: ['プログラム', 'シナリオ'],
     technologies: ['Unity', 'C#', 'R3', 'UniTask', 'UIEffect', 'DOTween Pro'],
     github: 'https://github.com/neruba22/NeruGameScripts/tree/main/NTRSuccubus',
     background: '4作目のunity1week参加作品です。お題「うら」から、「パーティをうらぎらせる」をテーマにしたパズルADVを制作しました。当初はADVのみで制作を進めていましたが、アート担当から「何か遊べる要素が欲しい」という意見があり、制作途中からパズル要素を追加しました。',
-    roleOverview: 'エンジニアとシナリオを担当しました。限られた制作期間の中で、追加したパズルが既存のADV部分と自然につながるようゲーム構成を見直し、制作途中の仕様変更に対応しました。',
+    roleOverview: 'プログラムとシナリオを担当しました。限られた制作期間の中で、追加したパズルが既存のADV部分と自然につながるようゲーム構成を見直し、制作途中の仕様変更に対応しました。',
     technicalOverview: 'この作品からゲーム全体の設計を自分で行い、実装には生成AIを全面的に活用しています。ただし、AIに実装を任せきるのではなく、事前にクラス構成や責務、依存関係を整理したうえで実装を進めました。',
     reflection: '生成されたコードについても実装単位でレビューを行い、処理の意図や依存関係を自分で追える状態を維持しています。AIを実装速度を高めるための手段として活用しつつ、設計やコード品質については自分で判断できる開発方法を意識しました。',
     externalCoverage: [
@@ -99,7 +99,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     teamSize: 3,
     duration: '3日',
     provisional: false,
-    roles: ['エンジニア'],
+    roles: ['プログラム'],
     technologies: ['Unity', 'C#', 'R3', 'UniTask', 'UIEffect', 'DOTween Pro'],
     github: 'https://github.com/neruba22/NeruGameScripts/tree/main/SystemMelt',
     background: '週末ゲームジャムで制作した作品です。お題「増えると減る」から、「ウィンドウが増えるので、×ボタンを押して減らしていく」というゲームを制作しました。',
@@ -113,7 +113,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     image: '/images/secret-title.png',
     screenshots: ['/images/secret-title.png'],
     teamSize: 3,
-    duration: '4日間',
+    duration: '4日',
     provisional: false,
     roles: ['プログラム', 'シナリオ'],
     technologies: ['Unity', 'C#', 'UIEffect', 'R3', 'UniTask', 'Fungus'],
@@ -231,6 +231,7 @@ export const projectOverrides: Record<string, Partial<Project>> = {
     roles: ['プログラム', 'シナリオ'],
     technologies: ['Unity', 'C#', 'Naninovel', 'R3', 'UniTask', 'UIEffect', 'DOTween Pro'],
     codeVisibilityNote: '製品化を予定しているため、ソースコードは非公開です。',
+    background: '『秘密をさがさないで！』の続編として、当時の制作メンバー3人でSteam向けに制作しています。前作で描き切れなかったテーマをより深く扱いながら、マルチエンディングADVとして開発しています。',
     roleOverview: 'プログラムとシナリオを担当しています。',
     technicalOverview: 'セーブ・ロードやバックログなど、ノベルゲーム制作に必要な機能を豊富に備えたNaninovelを用いて制作しています。基本的なADV機能はNaninovelを活用しつつ、作品固有の演出や機能については独自に拡張しています。例えば、Naninovelのカスタムコマンドを実装し、シナリオ上からカメラのパン・ティルトを制御できる機能を追加しました。既存フレームワークをそのまま利用するだけでなく、作品の要件に合わせて拡張しながら開発しています。',
     externalCoverage: [
@@ -261,8 +262,8 @@ export const projects: Project[] = [...imported.map(item => ({
   thumbnail: item.image.replace(/\.gif$/i, '.webp'), animatedImage: /\.gif$/i.test(item.image) ? item.image : undefined,
   genre: summaries[item.slug][0], description: summaries[item.slug][1],
   status: item.slug === 'summer' ? '制作中' : '公開中',
-  teamSize: 3, duration: '1週間', provisional: true,
-  roles: item.slug === 's3cr3t_d0r460n' ? ['プログラム全般', 'シナリオ'] : item.slug === 'summer' ? ['プログラム', 'シナリオ'] : ['プログラム'],
+  teamSize: 3, duration: '1週間', provisional: false,
+  roles: ['プログラム'],
   technologies: ['Unity', 'C#'], github: undefined, technicalNotes: [],
   screenshots: item.screenshots ?? [],
   ...projectOverrides[item.slug],
